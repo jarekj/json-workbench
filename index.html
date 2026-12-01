@@ -20,6 +20,7 @@
         <div class="toolbar-actions">
           <button type="button" class="btn" data-target="left" data-action="paste" title="Paste from clipboard">Paste</button>
           <button type="button" class="btn" data-target="left" data-action="download" title="Download as left.json">Download</button>
+          <button type="button" class="btn" data-target="left" data-action="toggle-find" title="Find & Replace (Ctrl+F)">Find</button>
           <span class="toolbar-sep"></span>
           <div class="format-group">
             <button type="button" class="btn" data-target="left" data-action="format">Format</button>
@@ -34,6 +35,23 @@
           <button type="button" class="btn" data-target="left" data-action="sort-desc" title="Sort keys Z to A">Sort Z-A</button>
           <button type="button" class="btn btn-subtle" data-target="left" data-action="clear">Clear</button>
           <span class="line-count" id="left-lines">1 line</span>
+        </div>
+      </div>
+
+      <!-- Find & Replace Bar (Left) -->
+      <div class="find-bar hidden" id="left-find-bar">
+        <div class="find-row">
+          <input type="text" id="left-find-input" class="find-input" placeholder="Find..." autocomplete="off" />
+          <button type="button" class="btn btn-icon" id="left-case-btn" title="Match Case">Aa</button>
+          <span class="find-count" id="left-find-count">0 / 0</span>
+          <button type="button" class="btn btn-icon" data-target="left" data-action="find-prev" title="Previous Match (Shift+Enter)">&#9650;</button>
+          <button type="button" class="btn btn-icon" data-target="left" data-action="find-next" title="Next Match (Enter)">&#9660;</button>
+          <button type="button" class="btn btn-subtle btn-icon" data-target="left" data-action="close-find" title="Close (Esc)">&#10005;</button>
+        </div>
+        <div class="find-row" id="left-replace-row">
+          <input type="text" id="left-replace-input" class="find-input" placeholder="Replace with..." autocomplete="off" />
+          <button type="button" class="btn" data-target="left" data-action="replace-one">Replace</button>
+          <button type="button" class="btn" data-target="left" data-action="replace-all">Replace All</button>
         </div>
       </div>
 
@@ -54,11 +72,20 @@
       <div class="status-bar" id="left-status">Valid JSON</div>
     </section>
 
-    <!-- Center Vertical Divider with Toggle at Top -->
+    <!-- Center Vertical Divider -->
     <div class="center-divider">
       <button type="button" id="toggle-mode-btn" class="vertical-toggle" title="Toggle Diff / Edit Mode">
         DIFF
       </button>
+
+      <div class="copy-controls">
+        <button type="button" id="copy-left-to-right" class="copy-btn" title="Copy Original (Left) to Modified (Right)">
+          &#8594;
+        </button>
+        <button type="button" id="copy-right-to-left" class="copy-btn" title="Copy Modified (Right) to Original (Left)">
+          &#8592;
+        </button>
+      </div>
     </div>
 
     <!-- Right Column -->
@@ -68,6 +95,7 @@
         <div class="toolbar-actions">
           <button type="button" class="btn" data-target="right" data-action="paste" title="Paste from clipboard">Paste</button>
           <button type="button" class="btn" data-target="right" data-action="download" title="Download as right.json">Download</button>
+          <button type="button" class="btn" data-target="right" data-action="toggle-find" title="Find & Replace (Ctrl+F)">Find</button>
           <span class="toolbar-sep"></span>
           <div class="format-group">
             <button type="button" class="btn" data-target="right" data-action="format">Format</button>
@@ -82,6 +110,23 @@
           <button type="button" class="btn" data-target="right" data-action="sort-desc" title="Sort keys Z to A">Sort Z-A</button>
           <button type="button" class="btn btn-subtle" data-target="right" data-action="clear">Clear</button>
           <span class="line-count" id="right-lines">1 line</span>
+        </div>
+      </div>
+
+      <!-- Find & Replace Bar (Right) -->
+      <div class="find-bar hidden" id="right-find-bar">
+        <div class="find-row">
+          <input type="text" id="right-find-input" class="find-input" placeholder="Find..." autocomplete="off" />
+          <button type="button" class="btn btn-icon" id="right-case-btn" title="Match Case">Aa</button>
+          <span class="find-count" id="right-find-count">0 / 0</span>
+          <button type="button" class="btn btn-icon" data-target="right" data-action="find-prev" title="Previous Match (Shift+Enter)">&#9650;</button>
+          <button type="button" class="btn btn-icon" data-target="right" data-action="find-next" title="Next Match (Enter)">&#9660;</button>
+          <button type="button" class="btn btn-subtle btn-icon" data-target="right" data-action="close-find" title="Close (Esc)">&#10005;</button>
+        </div>
+        <div class="find-row" id="right-replace-row">
+          <input type="text" id="right-replace-input" class="find-input" placeholder="Replace with..." autocomplete="off" />
+          <button type="button" class="btn" data-target="right" data-action="replace-one">Replace</button>
+          <button type="button" class="btn" data-target="right" data-action="replace-all">Replace All</button>
         </div>
       </div>
 
