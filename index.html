@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JSON Diff & Editor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>JSON Diff &amp; Editor</h1>
+    <div id="diff-summary" class="diff-summary hidden"></div>
+  </header>
+
+  <main class="workspace">
+    <!-- Left Column -->
+    <section class="pane" id="left-pane">
+      <div class="pane-toolbar">
+        <span class="pane-title">LEFT</span>
+        <div class="toolbar-actions">
+          <button type="button" class="btn" data-target="left" data-action="paste" title="Paste from clipboard">Paste</button>
+          <button type="button" class="btn" data-target="left" data-action="download" title="Download as left.json">Download</button>
+          <span class="toolbar-sep"></span>
+          <div class="format-group">
+            <button type="button" class="btn" data-target="left" data-action="format">Format</button>
+            <select id="left-indent" class="select-indent" title="Indentation style">
+              <option value="tab" selected>Tabs</option>
+              <option value="2">2 spaces</option>
+              <option value="4">4 spaces</option>
+            </select>
+          </div>
+          <button type="button" class="btn" data-target="left" data-action="minify">Minify</button>
+          <button type="button" class="btn" data-target="left" data-action="sort-asc" title="Sort keys A to Z">Sort A-Z</button>
+          <button type="button" class="btn" data-target="left" data-action="sort-desc" title="Sort keys Z to A">Sort Z-A</button>
+          <button type="button" class="btn btn-subtle" data-target="left" data-action="clear">Clear</button>
+          <span class="line-count" id="left-lines">1 line</span>
+        </div>
+      </div>
+
+      <div class="editor-container" id="left-editor-container">
+        <div class="gutter" id="left-gutter">1</div>
+        <div class="code-stage">
+          <pre class="code-backdrop" id="left-backdrop" aria-hidden="true"></pre>
+          <textarea
+            id="left-input"
+            class="code-input"
+            spellcheck="false"
+            placeholder="Paste left JSON here..."
+          ></textarea>
+        </div>
+      </div>
+
+      <div class="diff-container hidden" id="left-diff-view"></div>
+      <div class="status-bar" id="left-status">Valid JSON</div>
+    </section>
+
+    <!-- Center Vertical Divider with Toggle at Top -->
+    <div class="center-divider">
+      <button type="button" id="toggle-mode-btn" class="vertical-toggle" title="Toggle Diff / Edit Mode">
+        DIFF
+      </button>
+    </div>
+
+    <!-- Right Column -->
+    <section class="pane" id="right-pane">
+      <div class="pane-toolbar">
+        <span class="pane-title">RIGHT</span>
+        <div class="toolbar-actions">
+          <button type="button" class="btn" data-target="right" data-action="paste" title="Paste from clipboard">Paste</button>
+          <button type="button" class="btn" data-target="right" data-action="download" title="Download as right.json">Download</button>
+          <span class="toolbar-sep"></span>
+          <div class="format-group">
+            <button type="button" class="btn" data-target="right" data-action="format">Format</button>
+            <select id="right-indent" class="select-indent" title="Indentation style">
+              <option value="tab" selected>Tabs</option>
+              <option value="2">2 spaces</option>
+              <option value="4">4 spaces</option>
+            </select>
+          </div>
+          <button type="button" class="btn" data-target="right" data-action="minify">Minify</button>
+          <button type="button" class="btn" data-target="right" data-action="sort-asc" title="Sort keys A to Z">Sort A-Z</button>
+          <button type="button" class="btn" data-target="right" data-action="sort-desc" title="Sort keys Z to A">Sort Z-A</button>
+          <button type="button" class="btn btn-subtle" data-target="right" data-action="clear">Clear</button>
+          <span class="line-count" id="right-lines">1 line</span>
+        </div>
+      </div>
+
+      <div class="editor-container" id="right-editor-container">
+        <div class="gutter" id="right-gutter">1</div>
+        <div class="code-stage">
+          <pre class="code-backdrop" id="right-backdrop" aria-hidden="true"></pre>
+          <textarea
+            id="right-input"
+            class="code-input"
+            spellcheck="false"
+            placeholder="Paste right JSON here..."
+          ></textarea>
+        </div>
+      </div>
+
+      <div class="diff-container hidden" id="right-diff-view"></div>
+      <div class="status-bar" id="right-status">Valid JSON</div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
